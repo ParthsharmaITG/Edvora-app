@@ -1,0 +1,718 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+html{
+     scroll-behavior: smooth;
+}
+body {
+    overflow-x: hidden;
+}
+
+:root {
+    --font-one: "Playwrite BE VLG", cursive;
+    --font-two: "Poppins", sans-serif;
+    --Lblue: rgb(20, 119, 231);
+}
+
+.display-flex-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.display-flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.page-width {
+    max-width: 1440px;
+    margin: auto;
+}
+
+
+.header-logo a {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img img {
+    width: 80px;
+}
+
+.logo-text {
+    font-family: var(--font-one);
+    font-size: 30px;
+    color: rgb(0, 59, 187)
+}
+
+.nav-icons {
+    gap: 60px;
+    font-family: var(--font-two);
+    list-style: none;
+    font-weight: bold;
+}
+
+.nav-icons a {
+    color: rgb(0, 59, 187);
+}
+
+.login-btn a {
+    padding: 8px 17px;
+    border-radius: 99px;
+    font-family: var(--font-two);
+    font-size: 18px;
+    background-color: var(--Lblue);
+    color: white;
+    transition: all .3s;
+    border: 1px solid white
+}
+
+.login-btn a:hover {
+    background: white;
+    border: 1px solid var(--Lblue);
+    color: var(--Lblue);
+}
+
+.header-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 30% 70%);
+    align-items: center;
+    /* border: 1px solid black; */
+    padding: 0px 30px;
+    border-radius: 30px;
+    position: sticky;
+    margin-top: 20px;
+    box-shadow: 0px 0px 12px 3px grey;
+    animation: slideDown 800ms;
+}
+
+@keyframes slideDown {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+
+}
+
+.navs {
+    display: flex;
+    justify-content: flex-end;
+    gap: 60px;
+}
+
+.Big-text {
+    font-family: var(--font-two);
+    font-weight: bold;
+    font-size: 40px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+    animation: open 2000ms;
+}
+@keyframes open {
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+
+.Big-text span {
+    font-family: sans-serif;
+    font-size: 20px;
+}
+
+.hero-text-wrapper {
+    padding: 80px 0px;
+}
+
+.sign-up-btn a {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-family: var(--font-two);
+    font-size: 18px;
+    background-color: var(--Lblue);
+    color: white;
+    transition: all .3s;
+}
+
+.sign-up-btn a:hover {
+    background: white;
+    border: 1px solid var(--Lblue);
+    color: var(--Lblue);
+}
+
+/* drop-down-animaition */
+
+nav .menu {
+    list-style: none;
+}
+
+.menu>li {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-toggle {
+    background: white;
+    color: rgb(0, 59, 187);
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: var(--font-two);
+    font-weight: bold;
+}
+
+.drop-ul {
+    list-style: none;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 150px;
+    border-radius: 0 0 10px 10px;
+    z-index: 10;
+}
+
+.drop-ul.show {
+    max-height: 500px;
+    opacity: 1;
+}
+
+.drop-ul li a {
+    background: rgb(113, 170, 255);
+    display: block;
+    padding: 10px 15px;
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+.drop-ul li a:hover {
+    background-color: rgb(113, 170, 255);
+}
+
+/* side-bar-css */
+/* Reset */
+
+/* Sidebar */
+.side-bar {
+    position: fixed;
+    top: 0;
+    right: -310px;
+    /* Hidden initially */
+    width: 300px;
+    height: 100%;
+    background-color: var(--Lblue);
+    color: white;
+    padding: 60px 20px 20px;
+    transition: right 0.4s ease;
+    z-index: 1000;
+    border-radius: 20px 0px 0px 20px;
+}
+
+.side-bar.open {
+    right: 0;
+}
+
+/* Sidebar Menu */
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin-bottom: 15px;
+}
+
+.sidebar-menu a,
+.submenu-toggle {
+    color: white;
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-size: 18px;
+    display: block;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    padding: 10px;
+    font-family: var(--font-two);
+}
+
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding-left: 15px;
+}
+
+.has-submenu.open .submenu {
+    max-height: 100px;
+}
+
+/* crad-section-css */
+.card-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 35% 65%);
+}
+
+h3.card-text {
+    font-family: var(--font-two);
+    font-weight: bold;
+    font-size: 40px;
+    text-align: center;
+}
+
+.js-card {
+    width: 990px;
+    height: 300px;
+    border-radius: 20px;
+    background-image: url(../media/js.bg.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: 0px 0px 12px 3px rgb(175, 175, 175);
+    cursor: pointer;
+    transition: all 600ms;
+    opacity: 0;
+    translate: 100%;
+}
+
+.js-card.show {
+    opacity: 1;
+    translate: 0%;
+}
+
+.js-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0px 0px 15px 5px rgb(116, 116, 116);
+}
+
+.py-card {
+    width: 400px;
+    height: 410px;
+    border-radius: 20px;
+    background-image: url(../media/py.bg.jpg);
+    background-size: cover;
+    box-shadow: 0px 0px 12px 3px rgb(175, 175, 175);
+    cursor: pointer;
+    transition: all 600ms;
+    opacity: 0;
+    transform: translateY(200px);
+}
+
+.py-card.show {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.py-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0px 0px 15px 5px rgb(116, 116, 116);
+}
+
+.card-collage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.card-section-text {
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card-str {
+    width: 280px;
+    height: 200px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 12px 3px rgb(175, 175, 175);
+}
+
+.card-str:hover {
+    transform: translateY(-12px);
+    box-shadow: 0px 0px 15px 5px rgb(116, 116, 116);
+}
+
+.two-section-card {
+    display: flex;
+    gap: 10px;
+}
+
+.four-cards-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(-100px);
+    transition: all 600ms;
+}
+
+.four-cards-section.show {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.html-card {
+    background-image: url(../media/html.bg.png);
+    background-size: cover;
+    transition: all 800ms;
+    cursor: pointer;
+}
+
+
+.css-card {
+    background-image: url(../media/css.bg.jpg);
+    background-size: cover;
+    transition: all 600ms;
+    cursor: pointer;
+}
+
+
+.react-card {
+    background-image: url(../media/react.bg.jpg);
+    background-size: cover;
+    transition: all .3s;
+    cursor: pointer;
+}
+
+.sql-card {
+    background-image: url(../media/sql.bg.jpg);
+    background-size: cover;
+    transition: all .3s;
+    cursor: pointer;
+}
+
+.down-big-card {
+    display: flex;
+    gap: 20px;
+}
+
+.video-explore-btn a {
+    padding: 8px 17px;
+    border-radius: 99px;
+    font-family: var(--font-two);
+    font-size: 18px;
+    background-color: var(--Lblue);
+    color: white;
+    transition: all .3s;
+    border: 1px solid white;
+}
+
+.video-explore-btn a:hover {
+    background: white;
+    border: 1px solid var(--Lblue);
+    color: var(--Lblue);
+}
+
+.card-section {
+    padding: 80px 0px;
+}
+
+/* clock-css */
+
+.clock-container {
+    padding: 70px 60px;
+    position: relative;
+    background-color: rgb(173, 207, 255);
+    margin-top: 50px;
+}
+
+.clock {
+    color: #000000;
+    font-size: 60px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    animation: fadeIn 2000ms;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.clock-text {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 150px;
+    text-align: center;
+    opacity: 0.4;
+    position: absolute;
+    top: 5%;
+    left: 24%;
+    animation: stretch 2500ms;
+}
+
+@keyframes stretch {
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0.4;
+        transform: translateY(0px);
+    }
+}
+
+/* github-section-css */
+video {
+    height: 1085px;
+    width: 100%;
+}
+
+.github-section {
+    position: relative;
+}
+
+.github-wrapper {
+    position: absolute;
+    top: 0%;
+    z-index: 1001;
+    padding: 80px 0px;
+}
+
+.git-heading-text {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: white;
+    margin-left: 10px;
+    font-size: 50px;
+}
+
+.github-heading img {
+    width: 100px;
+}
+
+.github-heading {
+    padding: 10px;
+    border: 1px solid white;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    width: 400px;
+    opacity: 0;
+    transform: translateY(-100px);
+    transition: all 1700ms;
+}
+
+.github-heading.show {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+p.content-text {
+    font-family: sans-serif;
+    color: white;
+    font-size: 18px;
+}
+
+.content {
+    text-align: center;
+    gap: 20px;
+    padding: 30px 60px;
+    border: 1px solid white;
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+}
+
+.git-ul {
+    padding: 10px 70px;
+    gap: 20px;
+}
+
+.git-ul li {
+    color: white;
+    font-family: sans-serif;
+}
+
+.github-content.display-flex-col {
+    gap: 60px;
+}
+
+.github-notes {
+    padding: 20px 30px;
+    border: 1px solid white;
+    border-radius: 20px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: white;
+    font-size: 40px;
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all 600ms;
+}
+
+.github-notes.show {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.link a {
+    font-family: sans-serif;
+    font-size: 20px;
+    padding: 10px 20px;
+    border: 1px solid black;
+    background: white;
+    color: black;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: all .3s;
+}
+
+.link a:hover {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+/* project-section-css */
+h2.sub-heading {
+    font-family: var(--font-two);
+    font-size: 50px;
+}
+
+.project-section {
+    padding: 80px 0px;
+}
+
+.squres {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 12px 3px rgb(175, 175, 175);
+    transition: all .3s;
+}
+
+.squres:hover {
+    box-shadow: 0px 0px 12px 3px rgb(70, 69, 69);
+    transform: scale(1.030);
+}
+
+.project-list-one {
+    gap: 40px;
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all 1700ms;
+    margin-top: 30px;
+}
+
+.project-list-one.show {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.blog-app p {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: black;
+    font-size: 75px;
+    transform: rotate(90deg);
+    position: absolute;
+    top: 36%;
+    left: -36%;
+}
+
+.blog-app {
+    position: relative;
+    background-color: rgb(255, 94, 0);
+}
+
+.login {
+    position: relative;
+    background-color: rgb(105, 108, 214);
+}
+
+.login p {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: black;
+    font-size: 60px;
+    transform: rotate(90deg);
+    position: absolute;
+    top: 38%;
+    left: -36%;
+}
+
+.eshop {
+    position: relative;
+    background-color: rgb(61, 144, 252);
+}
+
+.eshop p {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: black;
+    font-size: 78px;
+    transform: rotate(90deg);
+    position: absolute;
+    top: 34%;
+    left: -26%;
+}
+
+.form p {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: black;
+    font-size: 78px;
+    transform: rotate(90deg);
+    position: absolute;
+    top: 34%;
+    left: -18%;
+}
+
+.form {
+    position: relative;
+    background-color: rgb(247, 93, 73);
+}
+
+.text-center{
+    text-align: center;
+}
+.about-content{
+    font-family: sans-serif;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+.about-heading{
+    display: grid;
+    grid-template-columns: repeat(3,auto);
+}
+.about-heading h2 {
+    transform: rotate(-90deg);
+    font-size: 80px;
+    opacity: 0.7;
+}
+.about-section{
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     background-color: rgb(173, 207, 255);
+}
+#text-two{
+    transform: rotate(90deg);
+    font-size: 80px;
+}
